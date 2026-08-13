@@ -1,0 +1,99 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #120d0a;
+  --color-dusk: #2a1c14;
+  --color-brass: #c9974a;
+  --color-glow: #f2c572;
+  --color-ember: #b23b33;
+  --color-parchment: #efe3c8;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--color-ink);
+  color: var(--color-parchment);
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.hero-bg {
+  background-image: url("/bg/scene-wide.png");
+}
+
+@media (orientation: portrait) {
+  .hero-bg {
+    background-image: url("/bg/scene-tall.png");
+  }
+}
+
+.grain-overlay {
+  mix-blend-mode: overlay;
+  opacity: 0.3;
+}
+
+.glass-panel {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background-image: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.15),
+    rgb(255 255 255 / 0.055)
+  );
+  backdrop-filter: blur(48px) saturate(1.7);
+  -webkit-backdrop-filter: blur(48px) saturate(1.7);
+  box-shadow:
+    0 16px 48px -12px rgb(0 0 0 / 0.8),
+    inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spin {
+  animation: vinyl-spin 8s linear infinite;
+  animation-play-state: paused;
+}
+
+.vinyl-spin[data-playing="true"] {
+  animation-play-state: running;
+}
+
+@keyframes clock-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.clock-colon {
+  animation: clock-blink 1s step-start infinite;
+}
+
+.safe-inset {
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: max(1rem, env(safe-area-inset-left));
+}
+
+.seek-rail {
+  background-color: rgb(255 255 255 / 0.15);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
